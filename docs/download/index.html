@@ -20,17 +20,17 @@
   <p id="status">Finding the newest version…</p>
   <p class="note">Open the downloaded <strong>NekcaAppsSetup</strong> file: it installs NEKCA Apps and opens it (no admin needed). If Windows says "unknown publisher" or "Windows protected your PC", choose
     <strong>More info → Run anyway</strong>.</p>
-  <p class="note"><a href="https://github.com/Nerves82/nekca-apps/releases/latest">Latest release page</a> ·
-    <a href="https://github.com/Nerves82/nekca-apps/releases">All releases</a></p>
+  <p class="note"><a href="https://github.com/Nerves82/apps-copy/releases/latest">Latest release page</a> ·
+    <a href="https://github.com/Nerves82/apps-copy/releases">All releases</a></p>
 </main>
 <script>
   // Sends the browser to the newest release's setup program (NekcaAppsSetup-<version>.exe),
   // so the downloaded file name shows the version.
   (async () => {
     const status = document.getElementById("status");
-    const fallback = "https://github.com/Nerves82/nekca-apps/releases/latest/download/NekcaAppsSetup.exe";
+    const fallback = "https://github.com/Nerves82/apps-copy/releases/latest/download/NekcaAppsSetup.exe";
     try {
-      const res = await fetch("https://api.github.com/repos/Nerves82/nekca-apps/releases/latest",
+      const res = await fetch("https://api.github.com/repos/Nerves82/apps-copy/releases/latest",
         { headers: { Accept: "application/vnd.github+json" }, cache: "no-store" });
       if (!res.ok) throw new Error("GitHub said " + res.status);
       const rel = await res.json();
